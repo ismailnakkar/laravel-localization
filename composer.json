@@ -36,6 +36,10 @@
         "symfony/translation": "^6.4.3 || ^7.0 || ^8.0",
         "symfony/translation-contracts": "^3.5"
     },
+    "suggest": {
+        "ismailnakkar/laravel-accounts": "Keeps login-as read-only through readOnlyWhen(Accounts::impersonating(...)) (^5.0.0)",
+        "ismailnakkar/laravel-seo": "Gives the localized copies hreflang links and sitemap entries through alternatesUsing() (^0.7.0)"
+    },
     "autoload": {
         "psr-4": {
             "Localization\\": "src/"

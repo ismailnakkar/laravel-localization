@@ -143,7 +143,12 @@ Its `dir()` is `rtl` for a right-to-left language (`ar`, `he`, a code in an RTL 
 
 While an admin views the site as a member, nothing should write to an account, and an answer to the banner could not
 be kept, so it would never go. Name those requests in a service provider's `boot(Localization $localization)`, here
-laravel-accounts' login-as:
+[`ismailnakkar/laravel-accounts`](https://github.com/ismailnakkar/laravel-accounts)' login-as, which this package
+does not install:
+
+```bash
+composer require ismailnakkar/laravel-accounts
+```
 
 ```php
 $localization->readOnlyWhen(\Accounts\Accounts::impersonating(...));
@@ -241,8 +246,13 @@ any other method pass through.
 language, in config order. On the `fr` copy, `copies($route, '/fr/terms')` is
 `['path' => '/fr/terms', 'alternates' => ['en' => '/terms', 'fr' => '/fr/terms']]`.
 
-With laravel-seo, add `$seo->alternatesUsing(\Localization\LocalizedRoute::copies(...))` to a service provider's
-`boot(\Seo\Seo $seo)`, or the copies get no hreflang links and the sitemap lists only the paths you give it.
+With [`ismailnakkar/laravel-seo`](https://github.com/ismailnakkar/laravel-seo), add
+`$seo->alternatesUsing(\Localization\LocalizedRoute::copies(...))` to a service provider's `boot(\Seo\Seo $seo)`, or the
+copies get no hreflang links and the sitemap lists only the paths you give it. This package does not install it:
+
+```bash
+composer require ismailnakkar/laravel-seo
+```
 
 ## Middleware
 
