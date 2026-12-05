@@ -4,6 +4,14 @@ All notable changes are listed here, following [Keep a Changelog](https://keepac
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While 0.x, breaking changes bump the minor. Anything
 marked `@internal` may change in any release.
 
+## [0.16.0] - 2026-12-05
+
+### Changed
+
+- `DateForm::monthAndYear` prints a short month (`{month: 'short', year: 'numeric'}`, "Nov 2026" in en-GB), where it
+  printed a long one ("November 2026"). See README Upgrading, From 0.15.
+- `Localization` is final.
+
 ## [0.15.0] - 2026-11-26
 
 ### Added
@@ -280,6 +288,7 @@ Extracted from laravel-seo 0.4.2 under new names. To upgrade, follow its
 
 - The switcher no longer doubles the base path in apps served from a subdirectory (`/app/app/terms`).
 
+[0.16.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.16.0
 [0.15.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.15.0
 [0.14.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.14.0
 [0.13.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.13.0

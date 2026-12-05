@@ -48,7 +48,7 @@ final class LocalizationServiceProvider extends ServiceProvider
 
         // RedirectLegacyQuery first, ahead of the session and any redirect; ResolveLocale after StartSession, so CSRF
         // and auth refusals are translated; ApplyLocale after AuthenticateSession, as it reads the user. Unconditional:
-        // each reads the config per request. Without a `web` group the Kernel throws, as the README promises them.
+        // each reads the config per request. The README requires a `web` group; without one the Kernel throws.
         $this->callAfterResolving(Kernel::class, static function (HttpKernel $kernel): void {
             $kernel->prependMiddlewareToGroup('web', RedirectLegacyQuery::class)
                 ->appendMiddlewareToGroup('web', ResolveLocale::class)

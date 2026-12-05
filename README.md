@@ -203,7 +203,7 @@ extension. A mapped tag with its own `-u-` extension is used as written. Hand it
 | `DateForm::` | `Intl.DateTimeFormat` options | `en-GB` | `fr` | `es` | `ar` |
 |---|---|---|---|---|---|
 | `day` | `{day: 'numeric', month: 'short', year: 'numeric'}` | 20 Nov 2026 | 20 nov. 2026 | 20 nov 2026 | 20 نوفمبر 2026 |
-| `monthAndYear` | `{month: 'long', year: 'numeric'}` | November 2026 | novembre 2026 | noviembre de 2026 | نوفمبر 2026 |
+| `monthAndYear` | `{month: 'short', year: 'numeric'}` | Nov 2026 | nov. 2026 | nov 2026 | نوفمبر 2026 |
 | `dayAndTime` | `day`'s and `{hour: 'numeric', minute: 'numeric'}` | 20 Nov 2026, 14:05 | 20 nov. 2026, 14:05 | 20 nov 2026, 14:05 | 20 نوفمبر 2026، 2:05 م |
 | `dayTimeAndZone` | `dayAndTime`'s and `{timeZoneName: 'short'}` | 20 Nov 2026, 14:05 UTC | 20 nov. 2026, 14:05 UTC | 20 nov 2026, 14:05 UTC | 20 نوفمبر 2026، 2:05 م UTC |
 | `time` | `{hour: 'numeric', minute: 'numeric'}` | 14:05 | 14:05 | 14:05 | 2:05 م |
@@ -298,6 +298,12 @@ language. A visitor who chose a language is `withSession([ResolveLocale::PICKED_
 `withCookie(ResolveLocale::COOKIE, 'fr')`.
 
 ## Upgrading
+
+### From 0.15
+
+`DateForm::monthAndYear` prints a short month, as `day` does: "Nov 2026", where it printed "November 2026". A test
+that pins its output expects the short form. `Localization` is final. Require
+`"ismailnakkar/laravel-localization": "^0.16"`.
 
 ### From 0.14
 

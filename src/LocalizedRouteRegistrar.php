@@ -44,7 +44,7 @@ final readonly class LocalizedRouteRegistrar
         $taken = $this->router->getRoutes()->get('GET');
 
         foreach ($others as $code) {
-            $this->router->group($this->marker($code) + ['prefix' => $code, 'as' => "localization.{$code}."], $routes);
+            $this->router->group($this->marker($code) + ['prefix' => $code, 'as' => LocalizedRoute::namePrefix($code)], $routes);
         }
 
         $this->redirectDefaultPrefix($others[0], $before, $taken);

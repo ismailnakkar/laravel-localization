@@ -22,6 +22,10 @@ final class CheckCommand extends Command
 
     protected $description = 'Check the language configuration a booted app can only check at runtime.';
 
+    private const string USER_LOCALE_ROW = 'user_locale';
+
+    private const int ROW_LABEL_WIDTH = 16;
+
     private bool $failed;
 
     public function handle(Repository $config): int
@@ -46,7 +50,7 @@ final class CheckCommand extends Command
         $model = is_string($provider) ? $config->get("auth.providers.{$provider}.model") : null;
 
         if (! is_string($model) || ! is_a($model, Model::class, true)) {
-            $this->row('user_locale', CheckStatus::warn, "no Eloquent user model to check [{$column}] on");
+            $this->row(self::USER_LOCALE_ROW, CheckStatus::warn, "no Eloquent user model to check [{$column}] on");
 
             return;
         }
@@ -57,22 +61,22 @@ final class CheckCommand extends Command
         try {
             $exists = Schema::connection($user->getConnectionName())->hasColumn($table, $column);
         } catch (QueryException) {
-            $this->row('user_locale', CheckStatus::warn, "could not reach the database to check {$table}.{$column}");
+            $this->row(self::USER_LOCALE_ROW, CheckStatus::warn, "could not reach the database to check {$table}.{$column}");
 
             return;
         }
 
         if ($exists) {
-            $this->row('user_locale', CheckStatus::pass, "{$table}.{$column}");
+            $this->row(self::USER_LOCALE_ROW, CheckStatus::pass, "{$table}.{$column}");
         } else {
-            $this->row('user_locale', CheckStatus::fail, "{$table} has no column [{$column}]");
+            $this->row(self::USER_LOCALE_ROW, CheckStatus::fail, "{$table} has no column [{$column}]");
         }
     }
 
     private function row(string $check, CheckStatus $status, string $detail): void
     {
         $this->failed = $this->failed || $status === CheckStatus::fail;
-        $this->write('  ' . str_pad("{$check} ", 16, '.') . " {$status->value} {$detail}");
+        $this->write('  ' . str_pad("{$check} ", self::ROW_LABEL_WIDTH, '.') . " {$status->value} {$detail}");
     }
 
     /** Raw, so a configured name like `<fg=red>` isn't read as a style tag. */

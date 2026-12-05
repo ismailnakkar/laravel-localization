@@ -98,10 +98,16 @@ final readonly class LocalizedRoute
         $name = (string)$route->getName();
 
         if (! $this->isDefault()) {
-            $name = Str::replaceFirst("localization.{$this->locale}.", '', $name);
+            $name = Str::replaceFirst(self::namePrefix($this->locale), '', $name);
         }
 
         return $name === '' ? null : $name;
+    }
+
+    /** @internal */
+    public static function namePrefix(string $code): string
+    {
+        return "localization.{$code}.";
     }
 
     /** @internal */

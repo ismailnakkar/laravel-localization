@@ -10,8 +10,7 @@ use Localization\Http\ApplyLocale;
 use Localization\Http\QueryString;
 use Localization\Http\ResolveLocale;
 
-/** Not final: apps mock it. */
-class Localization
+final class Localization
 {
     /** @internal */
     public private(set) ?Closure $userLocaleSaver = null;

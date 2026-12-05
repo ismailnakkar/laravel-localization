@@ -29,17 +29,17 @@ final class IntlDateTest extends TestCase
     public static function locales(): iterable
     {
         yield 'en mapped to en-GB' => ['en', ['en' => 'en-GB'], null, 'en-GB', [
-            '20 Nov 2026', 'November 2026',
+            '20 Nov 2026', 'Nov 2026',
             '20 Nov 2026, 14:05', '20 Nov 2026, 14:05 UTC', '14:05',
         ]];
 
         yield 'fr' => ['fr', ['en' => 'en-GB'], null, 'fr', [
-            '20 nov. 2026', 'novembre 2026',
+            '20 nov. 2026', 'nov. 2026',
             '20 nov. 2026, 14:05', '20 nov. 2026, 14:05 UTC', '14:05',
         ]];
 
         yield 'es' => ['es', ['en' => 'en-GB'], null, 'es', [
-            '20 nov 2026', 'noviembre de 2026',
+            '20 nov 2026', 'nov 2026',
             '20 nov 2026, 14:05', '20 nov 2026, 14:05 UTC', '14:05',
         ]];
 
@@ -51,7 +51,7 @@ final class IntlDateTest extends TestCase
 
         // ICU 74 puts a narrow no-break space before PM: Chrome a plain one.
         yield 'en unmapped' => ['en', [], null, 'en', [
-            'Nov 20, 2026', 'November 2026',
+            'Nov 20, 2026', 'Nov 2026',
             "Nov 20, 2026, 2:05\u{202F}PM", "Nov 20, 2026, 2:05\u{202F}PM UTC", "2:05\u{202F}PM",
         ]];
     }

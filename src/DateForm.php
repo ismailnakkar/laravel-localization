@@ -13,7 +13,7 @@ enum DateForm
     /** {day: 'numeric', month: 'short', year: 'numeric'}: "20 Nov 2026" in en-GB. */
     case day;
 
-    /** {month: 'long', year: 'numeric'}: "November 2026" in en-GB. */
+    /** {month: 'short', year: 'numeric'}: "Nov 2026" in en-GB. */
     case monthAndYear;
 
     /** day's options and {hour: 'numeric', minute: 'numeric'}: "20 Nov 2026, 14:05" in en-GB. */
@@ -34,7 +34,7 @@ enum DateForm
     {
         return match ($this) {
             self::day            => 'dMMMy',
-            self::monthAndYear   => 'yMMMM',
+            self::monthAndYear   => 'yMMM',
             self::dayAndTime     => 'dMMMyjm',
             self::dayTimeAndZone => 'dMMMyjmz',
             self::time           => 'jm',
