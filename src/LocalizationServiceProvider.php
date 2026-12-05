@@ -19,7 +19,6 @@ use Illuminate\Routing\UrlGenerator;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
-use Localization\Console\CheckCommand;
 use Localization\Http\ApplyLocale;
 use Localization\Http\RedirectLegacyQuery;
 use Localization\Http\ResolveLocale;
@@ -84,9 +83,5 @@ final class LocalizationServiceProvider extends ServiceProvider
                 return $previous($path, $route);
             });
         });
-
-        if ($this->app->runningInConsole()) {
-            $this->commands([CheckCommand::class]);
-        }
     }
 }

@@ -110,7 +110,7 @@ final class UserLocale
         }
     }
 
-    public static function column(): ?string
+    private static function column(): ?string
     {
         $column = config('localization.user_locale');
 

@@ -167,8 +167,7 @@ With `user_locale` set:
 - Signing out (`Logout` or `CurrentDeviceLogout`) copies it into the `localization` cookie.
 - Models without the column, such as another guard's, are skipped.
 - Implement `HasLocalePreference` returning the column, so mail uses it.
-- Run `php artisan localization:check` on deploy: it fails (exit 1) when the default guard's users table lacks the
-  column, and warns when it can't check.
+- A missing column is skipped too, so test it in your app: a member who switches language has it saved.
 
 The package saves the column on a fresh copy of the model, so model events fire. To save it your own way, call this in
 a service provider's `boot(Localization $localization)`. The closure gets the signed-in model of any guard whose row
@@ -287,7 +286,6 @@ The package adds three middleware to your `web` group, which must exist:
 | `POST /locale` (`localization.switch`) | The switcher: `locale`, and `to`, the page to return to. |
 | `ResolveLocale::PICKED_KEY`, `ResolveLocale::COOKIE` | The session key and cookie holding the choice. |
 | `RedirectLegacyQuery`, `ResolveLocale`, `ApplyLocale` | The [middleware](#middleware), in `Localization\Http`. |
-| `php artisan localization:check` | The deploy check for `user_locale`. |
 | `localization-config`, `localization-migrations` | Publish tags. |
 
 ## Testing
@@ -298,6 +296,13 @@ language. A visitor who chose a language is `withSession([ResolveLocale::PICKED_
 `withCookie(ResolveLocale::COOKIE, 'fr')`.
 
 ## Upgrading
+
+### From 0.16
+
+Require `"ismailnakkar/laravel-localization": "^1.0"`. From 1.0 a breaking change bumps the major.
+
+- `php artisan localization:check` is gone. Drop it from your deploy or CI, and test instead that a member who
+  switches language has it saved in your `user_locale` column.
 
 ### From 0.15
 

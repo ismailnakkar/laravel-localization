@@ -1,8 +1,14 @@
 # Changelog
 
 All notable changes are listed here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html). While 0.x, breaking changes bump the minor. Anything
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, breaking changes bumped the minor. Anything
 marked `@internal` may change in any release.
+
+## [1.0.0] - 2026-12-05
+
+### Removed
+
+- The `localization:check` command. See README Upgrading, From 0.16.
 
 ## [0.16.0] - 2026-12-05
 
@@ -288,6 +294,7 @@ Extracted from laravel-seo 0.4.2 under new names. To upgrade, follow its
 
 - The switcher no longer doubles the base path in apps served from a subdirectory (`/app/app/terms`).
 
+[1.0.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.0
 [0.16.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.16.0
 [0.15.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.15.0
 [0.14.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.14.0
