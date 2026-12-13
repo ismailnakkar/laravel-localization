@@ -4,6 +4,13 @@ All notable changes are listed here, following [Keep a Changelog](https://keepac
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, breaking changes bumped the minor. Anything
 marked `@internal` may change in any release.
 
+## [Unreleased]
+
+### Changed
+
+- The composer `suggest` entries name no version: Composer never enforces one, and `composer require` installs the
+  newest. Nothing to change.
+
 ## [1.0.1] - 2026-12-13
 
 ### Fixed
@@ -319,6 +326,7 @@ Extracted from laravel-seo 0.4.2 under new names. To upgrade, follow its
 
 - The switcher no longer doubles the base path in apps served from a subdirectory (`/app/app/terms`).
 
+[Unreleased]: https://github.com/ismailnakkar/laravel-localization/compare/v1.0.1...HEAD
 [1.0.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.0
 [0.16.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.16.0
