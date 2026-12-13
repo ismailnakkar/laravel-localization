@@ -4,6 +4,13 @@ All notable changes are listed here, following [Keep a Changelog](https://keepac
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, breaking changes bumped the minor. Anything
 marked `@internal` may change in any release.
 
+## [1.0.1] - 2026-12-13
+
+### Fixed
+
+- The composer `suggest` constraints name the current lines: laravel-accounts `^12.0.0` and laravel-seo `^0.9.0`,
+  where `^5.0.0` and `^0.7.0` left them out. Nothing to change.
+
 ## [1.0.0] - 2026-12-05
 
 ### Removed
@@ -17,6 +24,18 @@ marked `@internal` may change in any release.
 - `DateForm::monthAndYear` prints a short month (`{month: 'short', year: 'numeric'}`, "Nov 2026" in en-GB), where it
   printed a long one ("November 2026"). See README Upgrading, From 0.15.
 - `Localization` is final.
+
+## [0.15.2] - 2026-12-03
+
+### Added
+
+- Composer `suggest` entries for laravel-accounts and laravel-seo; the README shows their `composer require` lines.
+
+## [0.15.1] - 2026-11-26
+
+### Changed
+
+- README Upgrading, From 0.14, holds only what every app must do.
 
 ## [0.15.0] - 2026-11-26
 
@@ -103,6 +122,12 @@ marked `@internal` may change in any release.
 ### Changed
 
 - Requires `ext-intl`.
+
+## [0.9.1] - 2026-11-10
+
+### Changed
+
+- `localization:check` names its row outcomes in an enum (`@internal` `CheckStatus`); its output is unchanged.
 
 ## [0.9.0] - 2026-11-09
 
@@ -294,14 +319,18 @@ Extracted from laravel-seo 0.4.2 under new names. To upgrade, follow its
 
 - The switcher no longer doubles the base path in apps served from a subdirectory (`/app/app/terms`).
 
+[1.0.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.0
 [0.16.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.16.0
+[0.15.2]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.15.2
+[0.15.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.15.1
 [0.15.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.15.0
 [0.14.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.14.0
 [0.13.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.13.0
 [0.12.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.12.0
 [0.11.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.11.0
 [0.10.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.10.0
+[0.9.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.9.1
 [0.9.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.9.0
 [0.8.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.8.0
 [0.7.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v0.7.1
