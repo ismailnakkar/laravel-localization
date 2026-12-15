@@ -361,7 +361,7 @@ final class SwitchLocaleTest extends LanguagesTestCase
     {
         $locale = static fn (): string => app()->getLocale();
 
-        // admin.test first: Laravel 12 gives a shared name to the first route, 13 to a domain route.
+        // Laravel gives a shared name to the domain route.
         Route::domain('admin.test')->get('ar/dup/{user}', static fn () => 'ADMIN')->middleware('signed')->name('dup');
         Route::localized(static fn () => Route::get('dup/{user}', $locale)->middleware('signed')->name('dup'));
         Route::getRoutes()->refreshNameLookups();
@@ -373,7 +373,7 @@ final class SwitchLocaleTest extends LanguagesTestCase
 
     public function test_a_localized_domain_group_sharing_the_name_never_signs_for_that_host(): void
     {
-        // admin.test first, as above.
+        // The domain group takes the shared name, as above.
         Route::domain('admin.test')->group(static fn () => Route::localized(
             static fn () => Route::get('dup/{user}', static fn () => 'ADMIN')->middleware('signed')->name('dup'),
         ));

@@ -76,7 +76,7 @@ final class LocalizedRoutesTest extends TestCase
         config(['localization.locales' => ['en', 'fr']]);
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('Route::localized() cannot sit inside a prefix group or another Route::localized()');
+        $this->expectExceptionMessageIsOrContains('Route::localized() cannot sit inside a prefix group or another Route::localized()');
 
         $register();
     }
@@ -94,7 +94,7 @@ final class LocalizedRoutesTest extends TestCase
         config(['localization.locales' => ['en', 'fr']]);
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('Route::localized(): [admin/fr/x] puts the locale after a route-level prefix');
+        $this->expectExceptionMessageIsOrContains('Route::localized(): [admin/fr/x] puts the locale after a route-level prefix');
 
         Route::localized($routes);
     }
@@ -114,7 +114,7 @@ final class LocalizedRoutesTest extends TestCase
     public function test_a_path_that_is_not_the_copys_throws_instead_of_cutting_the_wrong_bytes(): void
     {
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage('[/frx/terms] is not a path of the fr copy.');
+        $this->expectExceptionMessageIs('[/frx/terms] is not a path of the fr copy.');
 
         new LocalizedRoute(new Locales(['en', 'fr'], 'en'), 'fr')->path('/frx/terms', 'en');
     }
@@ -349,7 +349,7 @@ final class LocalizedRoutesTest extends TestCase
 
     public function test_action_urls_follow_the_current_locale_whichever_copy_the_lookup_keeps(): void
     {
-        // The action lookup keeps the default copy on Laravel 12, the first on 13.
+        // The action lookup keeps the first copy.
         $this->withLocalizedRoutes(['en', 'fr', 'ar'], static function (): void {
             Route::get('terms', [LocalizedController::class, 'terms'])->name('terms');
         });

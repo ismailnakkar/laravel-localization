@@ -56,7 +56,7 @@ final readonly class LocalizedRouteRegistrar
     }
 
     /**
-     * Plain action key, not Route::metadata(): survives group merging and route:cache on Laravel 12.
+     * Plain action key: survives group merging and route:cache, and Route::metadata() is newer (13.17) than the floor.
      *
      * @return array<string, array{codes: list<string>, default: string, locale: string}>
      */

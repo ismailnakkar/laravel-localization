@@ -49,7 +49,7 @@ final class ConfigTest extends TestCase
         config(['localization.locales' => $locales]);
 
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage($message);
+        $this->expectExceptionMessageIsOrContains($message);
 
         Locales::configured();
     }
@@ -101,7 +101,7 @@ final class ConfigTest extends TestCase
     public function test_an_app_without_a_web_group_is_told_instead_of_losing_the_middleware(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('The [web] middleware group has not been defined.');
+        $this->expectExceptionMessageIs('The [web] middleware group has not been defined.');
 
         $this->app->make(Kernel::class);
     }

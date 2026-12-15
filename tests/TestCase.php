@@ -6,7 +6,6 @@ namespace Localization\Tests;
 
 use Closure;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
@@ -20,9 +19,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function setUp(): void
     {
-        // Laravel 12 keeps this static across tests.
-        PreventRequestsDuringMaintenance::flushState();
-
         parent::setUp();
 
         Http::preventStrayRequests();

@@ -69,7 +69,7 @@ final class LocalesTest extends TestCase
     public function test_malformed_locales_throw(array $codes, string $default): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $this->expectExceptionMessage('localization.locales: ');
+        $this->expectExceptionMessageIsOrContains('localization.locales: ');
 
         new Locales($codes, $default);
     }

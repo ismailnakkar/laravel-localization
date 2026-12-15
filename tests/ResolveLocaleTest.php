@@ -18,7 +18,6 @@ use Illuminate\Foundation\Configuration\ApplicationBuilder;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Routing\Middleware\ThrottleRequests;
@@ -61,8 +60,8 @@ final class ResolveLocaleTest extends LanguagesTestCase
             return $locale();
         };
 
-        // CSRF reads the session: VerifyCsrfToken on Laravel 12, PreventRequestForgery on 13.
-        $sessionless = [StartSession::class, ShareErrorsFromSession::class, VerifyCsrfToken::class, PreventRequestForgery::class];
+        // CSRF reads the session.
+        $sessionless = [StartSession::class, ShareErrorsFromSession::class, PreventRequestForgery::class];
 
         $router->localized(static function (Router $router) use ($locale, $loginAs, $signIn, $sessionless): void {
             $router->match(['GET', 'HEAD', 'POST', 'QUERY'], '/', $locale)->name('home');
@@ -113,7 +112,6 @@ final class ResolveLocaleTest extends LanguagesTestCase
             $middleware->appendToPriorityList(after: AuthenticatesRequests::class, append: AppAuthenticateSession::class);
             $middleware->appendToPriorityList(after: AppAuthenticateSession::class, append: ApplyLocale::class);
             $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: PreventRequestForgery::class);
-            $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: VerifyCsrfToken::class); // Laravel 12's
             $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: RequireRecentSignIn::class);
             $middleware->prependToPriorityList(before: ThrottleRequests::class, prepend: ValidateSignature::class);
             $middleware->web(append: AppAuthenticateSession::class);

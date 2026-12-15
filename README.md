@@ -5,6 +5,8 @@ suggestion banner let visitors pick their language, and [dates](#dates) print in
 
 ## Install
 
+Needs PHP 8.4+ with `ext-intl` and Laravel 13.12+.
+
 ```bash
 composer require ismailnakkar/laravel-localization
 php artisan vendor:publish --tag=localization-config
@@ -58,7 +60,7 @@ Each route gets a copy per language: `/terms` in the default, `/fr/terms` in Fre
   code other than the default: `/fr/missing` 404s in French, whether your `errors/404` view, your fallback or your
   exception handler renders it. Any other (`/missing`, `/en/missing`, `/xx/missing`) renders in `config('app.locale')`,
   or in the visitor's language when a fallback in `web` catches it.
-- On Laravel 13, a POST catch-all inside `Route::domain()` shadows the switcher's `POST /locale`.
+- A POST catch-all inside `Route::domain()` shadows the switcher's `POST /locale`.
 
 ## The visitor's language
 
@@ -296,6 +298,11 @@ language. A visitor who chose a language is `withSession([ResolveLocale::PICKED_
 `withCookie(ResolveLocale::COOKIE, 'fr')`.
 
 ## Upgrading
+
+### From 1.0
+
+2.0 drops Laravel 12: Laravel 12 is no longer supported. An app on Laravel 13.12+ only requires
+`"ismailnakkar/laravel-localization": "^2.0"`.
 
 ### From 0.16
 
