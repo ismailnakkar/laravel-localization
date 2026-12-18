@@ -27,7 +27,6 @@ php artisan migrate
 | `user_locale` | `null` | The users table's language column. `null`: session only. |
 | `numbers` | `null` | An ICU numbering system for Laravel's `Number` and [`IntlDate`](#dates), e.g. `'latn'`. `null`: `Number` untouched, dates in the locale's own digits. |
 | `date_locales` | `[]` | App locale => the ICU locale [`IntlDate`](#dates) prints in, e.g. `['en' => 'en-GB']`. Unlisted: the app locale. |
-| `legacy_query` | `null` | The query parameter older URLs carried the language in, e.g. `'lang'`: see [Older `?lang=` URLs](#older-lang-urls). `null`: off. |
 
 Codes are ISO 639-1 plus an optional script and region, cased exactly (`en`, `en-GB`, `zh-Hant`). `es-419` and `fil`
 are refused, as Google ignores them in hreflang: use `es`, `tl`. A code is also the URL segment and the app locale, so
@@ -232,14 +231,6 @@ Subscriptions::formatDatesUsing(static fn (CarbonInterface $date): string => Int
 Withdrawals::formatDatesUsing(static fn (CarbonInterface $at): string => IntlDate::format($at, DateForm::dayAndTime));
 ```
 
-## Older `?lang=` URLs
-
-With `'legacy_query' => 'lang'`, a GET or HEAD of a localized page carrying `?lang=fr` 301s to its `fr` copy, `lang`
-dropped and every other parameter kept as spelt: `/terms?lang=fr&page=2` → `/fr/terms?page=2`. The value matches like
-`Accept-Language`, in any case, with `-` or `_`: `fr-FR` and `fr_FR` reach `fr` when only `fr` is configured, `zh_TW`
-reaches `zh-Hant`. An unknown value, a signed URL (its query is its signature), a page outside `Route::localized()` and
-any other method pass through.
-
 ## A page's path in each language
 
 `Localization\LocalizedRoute::of($route)` is `null` outside `Route::localized()`, and so is
@@ -257,9 +248,8 @@ composer require ismailnakkar/laravel-seo
 
 ## Middleware
 
-The package adds three middleware to your `web` group, which must exist:
+The package adds two middleware to your `web` group, which must exist:
 
-- `RedirectLegacyQuery` first, ahead of the session and any redirect. It passes through unless `legacy_query` is set.
 - `ResolveLocale` right after `StartSession`, so CSRF and throttle errors are translated.
 - `ApplyLocale` right after `\Illuminate\Contracts\Session\Middleware\AuthenticatesSessions`, as it reads the user.
 
@@ -287,7 +277,7 @@ The package adds three middleware to your `web` group, which must exist:
 | `IntlDate::format()`, `IntlDate::locale()`, `DateForm` | [Dates](#dates). |
 | `POST /locale` (`localization.switch`) | The switcher: `locale`, and `to`, the page to return to. |
 | `ResolveLocale::PICKED_KEY`, `ResolveLocale::COOKIE` | The session key and cookie holding the choice. |
-| `RedirectLegacyQuery`, `ResolveLocale`, `ApplyLocale` | The [middleware](#middleware), in `Localization\Http`. |
+| `ResolveLocale`, `ApplyLocale` | The [middleware](#middleware), in `Localization\Http`. |
 | `localization-config`, `localization-migrations` | Publish tags. |
 
 ## Testing
@@ -298,6 +288,18 @@ language. A visitor who chose a language is `withSession([ResolveLocale::PICKED_
 `withCookie(ResolveLocale::COOKIE, 'fr')`.
 
 ## Upgrading
+
+### From 2.0
+
+3.0 removes the `legacy_query` option and its `Localization\Http\RedirectLegacyQuery` middleware, which 301'd an old
+`?lang=xx` URL to that language's copy. An app that never set `legacy_query` only requires
+`"ismailnakkar/laravel-localization": "^3.0"`. An app that set it:
+
+- writes its own middleware, prepended to `web`, if old `?lang=` links must keep landing on their copy: for a GET or
+  HEAD of a page inside `Route::localized()` (`LocalizedRoute::of($request->route())` is not null) whose `lang` names
+  one of your languages, with no `signature` in the query, redirect 301 to
+  `LocalizedRoute::copies($route, $request->getPathInfo())['alternates'][$code]` with the rest of the query;
+- deletes the `legacy_query` line from its published `config/localization.php` (a key left there is ignored).
 
 ### From 1.0
 

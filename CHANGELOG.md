@@ -4,6 +4,13 @@ All notable changes are listed here, following [Keep a Changelog](https://keepac
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Before 1.0, breaking changes bumped the minor. Anything
 marked `@internal` may change in any release.
 
+## [3.0.0] - 2026-12-18
+
+### Removed
+
+- The `legacy_query` option and the `RedirectLegacyQuery` middleware: an old `?lang=` URL is no longer redirected. See
+  README Upgrading, From 2.0.
+
 ## [2.0.0] - 2026-12-15
 
 ### Removed
@@ -330,6 +337,7 @@ Extracted from laravel-seo 0.4.2 under new names. To upgrade, follow its
 
 - The switcher no longer doubles the base path in apps served from a subdirectory (`/app/app/terms`).
 
+[3.0.0]: https://github.com/ismailnakkar/laravel-localization/compare/v2.0.0...v3.0.0
 [2.0.0]: https://github.com/ismailnakkar/laravel-localization/compare/v1.0.1...v2.0.0
 [1.0.1]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ismailnakkar/laravel-localization/releases/tag/v1.0.0

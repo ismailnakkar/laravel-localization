@@ -20,7 +20,6 @@ use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Localization\Http\ApplyLocale;
-use Localization\Http\RedirectLegacyQuery;
 use Localization\Http\ResolveLocale;
 
 /** @internal */
@@ -45,12 +44,11 @@ final class LocalizationServiceProvider extends ServiceProvider
         $this->publishes([__DIR__ . '/../config/localization.php' => $this->app->configPath('localization.php')], 'localization-config');
         $this->publishesMigrations([__DIR__ . '/../database/migrations/add_locale_to_users_table.php' => $this->app->databasePath('migrations/2026_10_19_000000_add_locale_to_users_table.php')], 'localization-migrations');
 
-        // RedirectLegacyQuery first, ahead of the session and any redirect; ResolveLocale after StartSession, so CSRF
-        // and auth refusals are translated; ApplyLocale after AuthenticateSession, as it reads the user. Unconditional:
-        // each reads the config per request. The README requires a `web` group; without one the Kernel throws.
+        // ResolveLocale after StartSession, so CSRF and auth refusals are translated; ApplyLocale after
+        // AuthenticateSession, as it reads the user. Unconditional: each reads the config per request. The README
+        // requires a `web` group; without one the Kernel throws.
         $this->callAfterResolving(Kernel::class, static function (HttpKernel $kernel): void {
-            $kernel->prependMiddlewareToGroup('web', RedirectLegacyQuery::class)
-                ->appendMiddlewareToGroup('web', ResolveLocale::class)
+            $kernel->appendMiddlewareToGroup('web', ResolveLocale::class)
                 ->appendMiddlewareToGroup('web', ApplyLocale::class)
                 ->addToMiddlewarePriorityAfter(StartSession::class, ResolveLocale::class)
                 ->addToMiddlewarePriorityAfter(AuthenticatesSessions::class, ApplyLocale::class);
